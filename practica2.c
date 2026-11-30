@@ -7,6 +7,9 @@
 #include <dirent.h>
 #include <string.h>
 
+//Codigo Desarrollado Por:
+//Leiver Garcia C.I 28.131.245
+//Diego Sanchez C.I 27.311.730
 
 void limpiar_buffer(void) {
 	int c;
