@@ -25,7 +25,7 @@ void nuevo_proceso(){
 
 }
 
-static int es_numero(const char *s) {
+int es_numero(const char *s) {
 	if (s == NULL || *s == '\0') {
         	return 0;
 	}
