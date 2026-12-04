@@ -11,13 +11,13 @@
 //Leiver Garcia C.I 28.131.245
 //Diego Sanchez C.I 27.311.730
 
+
 void limpiar_buffer(void) {
 	int c;
 	while ((c = getchar()) != '\n' && c != EOF) {
         	/* descarta caracteres sobrantes hasta el salto de linea */
 	}
 }
-
 
 void nuevo_proceso(){
 
@@ -64,14 +64,14 @@ int listado_procesos(){
 	printf("\n *** Listando Procesos....*** \n");
 
 	DIR *dir = opendir("/proc");
-	
+
 	if(dir == NULL){
-	
+
 		printf("Error al abrir /proc \n");
 		return 1;
-	
+
 	}
-	
+
 	printf("%-8s %s\n", "PID", "PROCESO");
     	printf("-------- ----------------\n");
 
@@ -84,7 +84,7 @@ int listado_procesos(){
             		printf("%-8s %s\n", entrada->d_name, comm);
         	}
     	}
-	
+
 	closedir(dir);
 
 }
@@ -92,7 +92,7 @@ int listado_procesos(){
 void terminar_proceso(){
 
 	printf("\n TERMINAR UN PROCESO \n");
-	
+
 	listado_procesos();
 
 	char entrada[64];
@@ -102,16 +102,16 @@ void terminar_proceso(){
 	    printf("Error de lectura.\n");
 	    return;
 	}
-	
+
 
 	entrada[strcspn(entrada, "\n")] = '\0'; //Elimina el salto de linea de fgets
-	
+
 	if(strcmp(entrada,"0")==0){
 
 		printf("Operacion Cancelada \n");
 		return;
 	}
-	
+
 	char *fin=NULL;
     	long pid_val = strtol(entrada, &fin, 10);
 
@@ -119,7 +119,7 @@ void terminar_proceso(){
         	printf("PID invalido.\n");
         	return;
     	}
-	
+
 	pid_t pid = (pid_t)pid_val;
     	if (kill(pid, SIGTERM) == -1) {
         	perror("No se pudo matar el proceso");
@@ -128,27 +128,27 @@ void terminar_proceso(){
 
 	printf("Proceso con PID %d terminado (SIGTERM).\n", (int)pid);
 
-	printf("Terminandouu");
+
 }
 
 
 int main(){
 
-	
+
 	int opcion = 0;
 
 	do{
-	
+
 		printf("\n=== MENU INTERACTIVO ===\n");
 	        printf("1. Iniciar un Nuevo Proceso.\n");
         	printf("2. Listar procesos del sistema.\n");
 	        printf("3. Terminar un proceso que desees.\n");
         	printf("0. Salir.\n");
 	        printf("Elige una opcion: ");
-		
+
 
 		scanf("%d", &opcion);
-		
+
 		printf("La opcion elegida es: %d \n",opcion);
 		limpiar_buffer();
 		switch(opcion){
@@ -168,11 +168,11 @@ int main(){
 			default:
 				printf("Opcion no valida. Ingresa otra Opcion.");
 				break;
-		}	
+		}
 
 
 	}while(opcion!=0);
-	
+
 	printf("Fin del programa...\n");
 
 	return 0;
